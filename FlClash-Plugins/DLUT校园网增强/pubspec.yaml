@@ -1,0 +1,8 @@
+name: dlut_campus_plugin
+description: DLUT campus network compatibility extension for FlClash.
+publish_to: 'none'
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flclash_plugin_api:
+    path: ../flclash_plugin_api

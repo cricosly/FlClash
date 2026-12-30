@@ -9,6 +9,56 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get extensionDrop => '.flplugin 파일을 끌어 놓거나 선택하세요';
+
+  @override
+  String get extensionCopy => '앱에 복사되며 처음에는 꺼져 있습니다.';
+
+  @override
+  String get extensionWs => '직접 연결 호환성';
+
+  @override
+  String get extensionWsInfo =>
+      '사용자 지정 식별자가 없는 WebSocket 노드에 FlClash 식별자를 사용합니다.';
+
+  @override
+  String get extensionDiag => '연결 진단';
+
+  @override
+  String get extensionDiagInfo => '다른 사이트에서 재확인하고 응답한 사이트를 표시합니다.';
+
+  @override
+  String get extensionRelay => '자동 중계';
+
+  @override
+  String get extensionRelayInfo =>
+      '직접 연결 실패 시 같은 프로필의 중계를 시도합니다. 데이터 사용량이 늘 수 있습니다.';
+
+  @override
+  String get extensionConflict => '기능마다 한 플러그인만 사용할 수 있습니다.';
+
+  @override
+  String get extensionInvalid => '64 KB 이하의 올바른 .flplugin 파일을 하나 선택하세요.';
+
+  @override
+  String get extensionError => '프로필과 코어 상태를 확인하세요.';
+
+  @override
+  String get extensionRegistryError => '저장소를 읽을 수 없어 플러그인이 꺼졌습니다.';
+
+  @override
+  String get extensionRun => '현재 프로필 확인';
+
+  @override
+  String get extensionReady => '프로필을 선택하고 코어에 연결하세요.';
+
+  @override
+  String get extensionUninstall => '플러그인 삭제';
+
+  @override
+  String get extensionResults => '최근 검사';
+
+  @override
   String get rule => '규칙';
 
   @override

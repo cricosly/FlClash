@@ -9,6 +9,54 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get extensionDrop => '拖入 .flplugin 文件，或点击选择文件';
+
+  @override
+  String get extensionCopy => '安装副本保存在应用内。导入后默认停用。';
+
+  @override
+  String get extensionWs => '直连兼容性增强';
+
+  @override
+  String get extensionWsInfo => '为未指定客户端标识的 WebSocket 节点使用 FlClash 标识。';
+
+  @override
+  String get extensionDiag => '智能连接诊断';
+
+  @override
+  String get extensionDiagInfo => '测速失败时换站复核。检测结果会注明实际响应的站点。';
+
+  @override
+  String get extensionRelay => '智能中转';
+
+  @override
+  String get extensionRelayInfo => '只为直连失败的节点尝试同一配置内可用的入口，可能增加流量消耗。';
+
+  @override
+  String get extensionConflict => '同一功能只能由一个插件启用。';
+
+  @override
+  String get extensionInvalid => '无法导入。请选择一个有效的 .flplugin 文件，大小不超过 64 KB。';
+
+  @override
+  String get extensionError => '无法应用插件。请检查当前配置与内核状态。';
+
+  @override
+  String get extensionRegistryError => '无法读取插件安装记录，已暂时停用全部插件。';
+
+  @override
+  String get extensionRun => '重新检测当前配置';
+
+  @override
+  String get extensionReady => '请选择配置并连接内核后再检测。';
+
+  @override
+  String get extensionUninstall => '卸载插件';
+
+  @override
+  String get extensionResults => '最近一次检测';
+
+  @override
   String get rule => '规则';
 
   @override

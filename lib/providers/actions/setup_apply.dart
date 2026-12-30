@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/extensions/host.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/actions/setup_profile.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -304,10 +305,18 @@ class SetupConfigApplier {
     AppliedConfig applied, {
     required FutureOr Function() onUpdated,
   }) async {
+    // 功能：只在内核确认配置后启动已授权的检测。
+    // 参数：applied 为应用结果，onUpdated 为下游刷新操作。
+    // 返回值：[Future<void>, Shape: 标量] 配置状态和下游刷新已提交。
     await loadConfigWarnings();
     recordConfig(applied);
     _ref.invalidate(activeRulesProvider);
     await onUpdated();
+    if (applied is AppliedRunning) {
+      _ref
+          .read(extensionHostProvider)
+          .applied(applied.built.inputs.$1.profileId);
+    }
   }
 
   Future<_Build> _build(Profile? profile, ConfigInputs inputs) async {

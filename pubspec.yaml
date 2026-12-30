@@ -59,6 +59,12 @@ dependencies:
     path: plugins/prism_ui
   setup:
     path: plugins/setup
+  desktop_drop: ^0.8.0
+  cross_file: ^0.3.5+5
+  flclash_plugin_api:
+    path: FlClash-Plugins/flclash_plugin_api
+  dlut_campus_plugin:
+    path: FlClash-Plugins/DLUT校园网增强
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -75,7 +81,6 @@ dev_dependencies:
   drift_dev: ^2.35.1
   test: ^1.32.0
   sqlite3: ^3.7.0
-  cross_file: ^0.3.5+5
   mocktail: ^1.0.5
   xml: ^7.0.1
 

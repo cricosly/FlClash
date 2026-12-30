@@ -9,6 +9,62 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get extensionDrop =>
+      'Glissez un fichier .flplugin ici ou sélectionnez-le';
+
+  @override
+  String get extensionCopy =>
+      'Une copie locale est installée et désactivée par défaut.';
+
+  @override
+  String get extensionWs => 'Compatibilité des connexions directes';
+
+  @override
+  String get extensionWsInfo =>
+      'Utiliser l’agent FlClash pour les connexions WebSocket sans agent personnalisé.';
+
+  @override
+  String get extensionDiag => 'Diagnostic de connexion';
+
+  @override
+  String get extensionDiagInfo =>
+      'Réessayer sur un autre site et afficher le site qui répond.';
+
+  @override
+  String get extensionRelay => 'Relais automatique';
+
+  @override
+  String get extensionRelayInfo =>
+      'Utiliser un relais de ce profil en cas d’échec direct. La consommation peut augmenter.';
+
+  @override
+  String get extensionConflict =>
+      'Une seule extension peut activer chaque fonction.';
+
+  @override
+  String get extensionInvalid =>
+      'Choisissez un fichier .flplugin valide de 64 Ko maximum.';
+
+  @override
+  String get extensionError => 'Vérifiez le profil et l’état du moteur.';
+
+  @override
+  String get extensionRegistryError =>
+      'Stockage illisible. Extensions désactivées.';
+
+  @override
+  String get extensionRun => 'Vérifier le profil actuel';
+
+  @override
+  String get extensionReady => 'Sélectionnez un profil et connectez le moteur.';
+
+  @override
+  String get extensionUninstall => 'Désinstaller l’extension';
+
+  @override
+  String get extensionResults => 'Dernière vérification';
+
+  @override
   String get rule => 'Règle';
 
   @override

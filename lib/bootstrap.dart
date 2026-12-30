@@ -9,6 +9,7 @@ import 'package:fl_clash/common/window.dart';
 import 'package:fl_clash/database/database.dart';
 import 'package:fl_clash/database/migration.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/extensions/host.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -86,6 +87,9 @@ class Bootstrap {
     int version,
     DynamicColorSeeds dynamicColor,
   ) async {
+    // 功能：加载本机偏好、档案和已安装插件。
+    // 参数：version 是应用版本，dynamicColor 是系统配色。
+    // 返回值：[Future<ProviderContainer>, Shape: 标量] 已初始化的状态容器。
     await _claimDataDirectory();
     globalState.packageInfo = await PackageInfo.fromPlatform();
     final storedConfig = await preferences.getConfigMap();
@@ -136,6 +140,7 @@ class Bootstrap {
         );
     final profiles = await database.profilesDao.query().get();
     container.read(profilesProvider.notifier).reorder(profiles);
+    await container.read(extensionHostProvider).restore();
     loadAppLocalizations(
       getLocaleForString(config.appSettingProps.locale) ??
           WidgetsBinding.instance.platformDispatcher.locale,

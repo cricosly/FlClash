@@ -9,6 +9,61 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get extensionDrop => 'Перетащите файл .flplugin или выберите его';
+
+  @override
+  String get extensionCopy =>
+      'Копия хранится в приложении. По умолчанию модуль выключен.';
+
+  @override
+  String get extensionWs => 'Совместимость прямых подключений';
+
+  @override
+  String get extensionWsInfo =>
+      'Использовать агент FlClash для WebSocket без своего идентификатора.';
+
+  @override
+  String get extensionDiag => 'Диагностика подключений';
+
+  @override
+  String get extensionDiagInfo =>
+      'Повторить проверку на другом сайте и показать ответивший сайт.';
+
+  @override
+  String get extensionRelay => 'Автоматическая ретрансляция';
+
+  @override
+  String get extensionRelayInfo =>
+      'При сбое использовать узел того же профиля. Расход трафика может увеличиться.';
+
+  @override
+  String get extensionConflict =>
+      'Каждая функция доступна только одному модулю.';
+
+  @override
+  String get extensionInvalid =>
+      'Выберите один файл .flplugin размером до 64 КБ.';
+
+  @override
+  String get extensionError => 'Проверьте профиль и состояние ядра.';
+
+  @override
+  String get extensionRegistryError =>
+      'Хранилище недоступно. Модули отключены.';
+
+  @override
+  String get extensionRun => 'Проверить текущий профиль';
+
+  @override
+  String get extensionReady => 'Выберите профиль и подключите ядро.';
+
+  @override
+  String get extensionUninstall => 'Удалить модуль';
+
+  @override
+  String get extensionResults => 'Последняя проверка';
+
+  @override
   String get rule => 'Правило';
 
   @override

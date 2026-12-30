@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  // 验证桌面侧边栏与移动工具页顺序。
   testWidgets('no navigation view carries a global key of its own', (
     tester,
   ) async {
@@ -40,6 +41,7 @@ void main() {
 
   test('the desktop sidebar lists requests before proxies while HTTP is '
       'captured, and after profiles otherwise', () {
+    // 在两种请求捕获状态下都保留工具页前的插件入口。
     expect(labelsFor(NavigationItemMode.desktop), [
       PageLabel.dashboard,
       PageLabel.proxies,
@@ -47,6 +49,7 @@ void main() {
       PageLabel.requests,
       PageLabel.logs,
       PageLabel.usage,
+      PageLabel.extensions,
       PageLabel.tools,
     ]);
     expect(labelsFor(NavigationItemMode.desktop, capturing: true), [
@@ -56,6 +59,7 @@ void main() {
       PageLabel.profiles,
       PageLabel.logs,
       PageLabel.usage,
+      PageLabel.extensions,
       PageLabel.tools,
     ]);
   });

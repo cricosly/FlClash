@@ -493,17 +493,46 @@ class ProxiesAction extends _$ProxiesAction {
     _DelayTestTarget target,
     int timeout,
   ) async {
+    // 功能：在用户测速失败时按已启用的诊断策略验证备用站点。
+    // 参数：window 是可取消任务窗口，target 为节点与站点，timeout 是每次请求的超时。
+    // 返回值：[Future<void>, Shape: 标量] 完成后仅发布当前任务的测速结果。
     if (window.cancelled.isCompleted) {
       return;
     }
     ref.read(pendingDelayTestsProvider.notifier).start(target.key);
     try {
+      final host = ref.read(extensionHostProvider);
+      host.alternateSamples.remove(target.key);
       final result = await _core.api.testDelay(
         target.proxyName,
         url: target.testUrl,
         timeout: timeout,
         abort: window.cancelled.future,
       );
+      if (window.cancelled.isCompleted) return;
+      final diagnostics = host.catalog.active(Capability.diagnostics);
+      if (diagnostics != null && result.value <= 0) {
+        for (final site in diagnostics.list('sites')) {
+          final url = testSites[site]!;
+          if (url == target.testUrl) continue;
+          final retry = await _core.api.testDelay(
+            target.proxyName,
+            url: url,
+            timeout: diagnostics.values['timeoutMs'] as int,
+            abort: window.cancelled.future,
+          );
+          if (window.cancelled.isCompleted) return;
+          if (retry.value > 0) {
+            ref.read(delayDataSourceProvider.notifier).setDelay(delayOf(retry));
+            // 备用站点只在卡片上单独标注，保留原站失败以供策略组判断。
+            host.alternateSamples[target.key] = (
+              delay: retry.value,
+              site: site,
+            );
+            break;
+          }
+        }
+      }
       if (!window.cancelled.isCompleted) {
         ref.read(delayDataSourceProvider.notifier).setDelay(delayOf(result));
       }

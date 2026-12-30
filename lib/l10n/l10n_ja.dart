@@ -9,6 +9,55 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get extensionDrop => '.flplugin ファイルをドロップするか選択';
+
+  @override
+  String get extensionCopy => 'アプリ内にコピーし、無効の状態でインストールします。';
+
+  @override
+  String get extensionWs => '直接接続の互換性';
+
+  @override
+  String get extensionWsInfo => '指定のない WebSocket ノードに FlClash の識別子を使います。';
+
+  @override
+  String get extensionDiag => '接続診断';
+
+  @override
+  String get extensionDiagInfo => '別のサイトで再試行し、応答したサイトを表示します。';
+
+  @override
+  String get extensionRelay => '自動中継';
+
+  @override
+  String get extensionRelayInfo =>
+      '直接接続に失敗した場合に同じプロファイル内で中継します。通信量が増える場合があります。';
+
+  @override
+  String get extensionConflict => '各機能を有効にできるのは 1 つのプラグインだけです。';
+
+  @override
+  String get extensionInvalid => '64 KB 以下の有効な .flplugin を 1 つ選択してください。';
+
+  @override
+  String get extensionError => 'プロファイルとコアの状態を確認してください。';
+
+  @override
+  String get extensionRegistryError => '保存内容を読めないため全てのプラグインを停止しました。';
+
+  @override
+  String get extensionRun => '現在のプロファイルを確認';
+
+  @override
+  String get extensionReady => 'プロファイルを選択し、コアを接続してください。';
+
+  @override
+  String get extensionUninstall => 'プラグインを削除';
+
+  @override
+  String get extensionResults => '直近の診断';
+
+  @override
   String get rule => 'ルール';
 
   @override

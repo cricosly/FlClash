@@ -4,6 +4,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/views/extensions.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/rendering.dart';
@@ -78,6 +79,7 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
 
   @override
   Widget build(BuildContext context) {
+    // 根据当前布局和已安装插件绘制仪表盘。
     final platform = widget.platform ?? SupportPlatform.currentPlatform;
     final viewSize = ref.watch(viewSizeProvider);
     final sideWidth = ref.watch(sideWidthProvider);
@@ -110,38 +112,41 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
           ),
       ],
       // The providers learn a resize a frame late, too late for the cards.
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final room = constraints.biggest / scale;
-          final shown = _Layout.of(room);
-          return DashboardDensityScope(
-            density: DashboardDensity.of(room),
-            scale: scale,
-            child: switch (shown) {
-              _Layout.phone => _MobileDashboard(
-                controller: _controller,
-                platform: platform,
-                gap: gap,
-                editing: _editing == shown,
-                cardKeyOf: _cardKeyOf,
-                onDone: () => _edit(null),
-              ),
-              _Layout.flow => _FlowDashboard(
-                platform: platform,
-                gap: gap,
-                editing: _editing == shown,
-                cardKeyOf: _cardKeyOf,
-                onDone: () => _edit(null),
-              ),
-              _Layout.grid => _DesktopDashboard(
-                platform: platform,
-                gap: gap,
-                editing: _editing == shown,
-                onDone: () => _edit(null),
-              ),
-            },
-          );
-        },
+      body: ExtensionDashboard(
+        editing: editing,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final room = constraints.biggest / scale;
+            final shown = _Layout.of(room);
+            return DashboardDensityScope(
+              density: DashboardDensity.of(room),
+              scale: scale,
+              child: switch (shown) {
+                _Layout.phone => _MobileDashboard(
+                  controller: _controller,
+                  platform: platform,
+                  gap: gap,
+                  editing: _editing == shown,
+                  cardKeyOf: _cardKeyOf,
+                  onDone: () => _edit(null),
+                ),
+                _Layout.flow => _FlowDashboard(
+                  platform: platform,
+                  gap: gap,
+                  editing: _editing == shown,
+                  cardKeyOf: _cardKeyOf,
+                  onDone: () => _edit(null),
+                ),
+                _Layout.grid => _DesktopDashboard(
+                  platform: platform,
+                  gap: gap,
+                  editing: _editing == shown,
+                  onDone: () => _edit(null),
+                ),
+              },
+            );
+          },
+        ),
       ),
     );
   }

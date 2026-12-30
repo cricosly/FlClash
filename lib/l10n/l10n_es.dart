@@ -9,6 +9,61 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get extensionDrop => 'Arrastra un archivo .flplugin o elige uno';
+
+  @override
+  String get extensionCopy =>
+      'Se guarda una copia local y se desactiva al importar.';
+
+  @override
+  String get extensionWs => 'Compatibilidad de conexión directa';
+
+  @override
+  String get extensionWsInfo =>
+      'Usa el agente de FlClash en WebSocket si no se ha configurado otro.';
+
+  @override
+  String get extensionDiag => 'Diagnóstico de conexión';
+
+  @override
+  String get extensionDiagInfo =>
+      'Reintenta en otro sitio y muestra cuál responde.';
+
+  @override
+  String get extensionRelay => 'Retransmisión automática';
+
+  @override
+  String get extensionRelayInfo =>
+      'Usa un enlace del mismo perfil si falla el acceso directo. Puede consumir más datos.';
+
+  @override
+  String get extensionConflict =>
+      'Solo un complemento puede activar cada función.';
+
+  @override
+  String get extensionInvalid =>
+      'Elige un archivo .flplugin válido de hasta 64 KB.';
+
+  @override
+  String get extensionError => 'Comprueba el perfil y el estado del núcleo.';
+
+  @override
+  String get extensionRegistryError =>
+      'Almacenamiento ilegible. Complementos desactivados.';
+
+  @override
+  String get extensionRun => 'Comprobar el perfil actual';
+
+  @override
+  String get extensionReady => 'Selecciona un perfil y conecta el núcleo.';
+
+  @override
+  String get extensionUninstall => 'Desinstalar complemento';
+
+  @override
+  String get extensionResults => 'Última comprobación';
+
+  @override
   String get rule => 'Regla';
 
   @override

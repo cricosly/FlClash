@@ -6,11 +6,13 @@ import 'app_localizations.dart';
 
 extension PageLabelL10n on PageLabel {
   String get label {
+    // 返回包括插件页在内的当前语言导航名称。
     final appLocalizations = currentAppLocalizations;
     return switch (this) {
       PageLabel.dashboard => appLocalizations.dashboard,
       PageLabel.proxies => appLocalizations.proxies,
       PageLabel.profiles => appLocalizations.profiles,
+      PageLabel.extensions => appLocalizations.plugin,
       PageLabel.tools => appLocalizations.tools,
       PageLabel.logs => appLocalizations.logs,
       PageLabel.requests => appLocalizations.requests,

@@ -1,0 +1,5 @@
+name: flclash_plugin_api
+description: Stable compile-time API for FlClash extensions.
+publish_to: 'none'
+environment:
+  sdk: '>=3.10.0 <4.0.0'

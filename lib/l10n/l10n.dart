@@ -105,6 +105,102 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @extensionDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop a .flplugin file here or choose a file'**
+  String get extensionDrop;
+
+  /// No description provided for @extensionCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'The app keeps a local copy. New plugins start disabled.'**
+  String get extensionCopy;
+
+  /// No description provided for @extensionWs.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct connection compatibility'**
+  String get extensionWs;
+
+  /// No description provided for @extensionWsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the FlClash user agent for WebSocket nodes without a custom one.'**
+  String get extensionWsInfo;
+
+  /// No description provided for @extensionDiag.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection diagnostics'**
+  String get extensionDiag;
+
+  /// No description provided for @extensionDiagInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry failed probes on another site and show which site responded.'**
+  String get extensionDiagInfo;
+
+  /// No description provided for @extensionRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic relay'**
+  String get extensionRelay;
+
+  /// No description provided for @extensionRelayInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try working relays from this profile only after direct failure. This may use more data.'**
+  String get extensionRelayInfo;
+
+  /// No description provided for @extensionConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one plugin can enable each feature.'**
+  String get extensionConflict;
+
+  /// No description provided for @extensionInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one valid .flplugin file up to 64 KB.'**
+  String get extensionInvalid;
+
+  /// No description provided for @extensionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot apply the plugin. Check the profile and core status.'**
+  String get extensionError;
+
+  /// No description provided for @extensionRegistryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin storage is unreadable. All plugins are inactive.'**
+  String get extensionRegistryError;
+
+  /// No description provided for @extensionRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Check current profile'**
+  String get extensionRun;
+
+  /// No description provided for @extensionReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a profile and connect the core first.'**
+  String get extensionReady;
+
+  /// No description provided for @extensionUninstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall plugin'**
+  String get extensionUninstall;
+
+  /// No description provided for @extensionResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest check'**
+  String get extensionResults;
+
   /// No description provided for @rule.
   ///
   /// In en, this message translates to:

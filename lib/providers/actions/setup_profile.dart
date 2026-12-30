@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/extensions/host.dart';
 import 'package:fl_clash/models/custom_profile_issues.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -51,6 +52,9 @@ class SetupProfileBuilder {
     required SetupState setupState,
     required ConfigInputs inputs,
   }) async {
+    // 功能：将应用配置和启用的插件按顺序组装成临时配方。
+    // 参数：setupState 为档案状态，inputs 为应用配置。
+    // 返回值：[Future<Recipe>, Shape: 标量] 不修改订阅的运行时配方。
     final profileId = setupState.profileId;
     final type = setupState.profileType;
     final source = profileId != null && type != ProfileType.custom
@@ -63,7 +67,7 @@ class SetupProfileBuilder {
                 _ref.read(profileProvider(profileId))?.scriptId,
           )
         : Recipe(source: await _writeSource(setupState));
-    return source.withPatch(
+    final base = source.withPatch(
       recipePatchOf(
         PatchInputs(
           patchConfig: inputs.patchConfig,
@@ -82,6 +86,7 @@ class SetupProfileBuilder {
       ),
       hostEffects: !_ref.read(isDeveloperBuildProvider),
     );
+    return _ref.read(extensionHostProvider).decorate(base, profileId, _core());
   }
 
   /// A custom profile's proxies, groups and rules, or nothing without a

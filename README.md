@@ -39,6 +39,29 @@ A multi-platform proxy client based on the Concord core. Simple to use, open sou
   global hotkeys on the desktop.
 - **Open source and ad-free**, licensed under GPL-3.0.
 
+## Downstream development
+
+This repository continues the upstream [concord-net/FlClash](https://github.com/concord-net/FlClash) 0.9.7
+codebase at commit 3bd22c49e67c1ae805a6278d102bd317435ad844.
+
+The downstream development adds a compile-time extension architecture. FlClash provides the plugin API, registry,
+lifecycle, configuration application and rollback. Plugin implementations live under
+[FlClash-Plugins](FlClash-Plugins) and are compiled into the application.
+
+The first extension is [DLUT校园网增强](FlClash-Plugins/DLUT校园网增强). It provides three modules.
+
+- VMess WebSocket direct-connection compatibility.
+- Multi-site HTTPS connection diagnostics.
+- Optional smart relay through verified Hysteria2 entrances from the same configuration.
+
+The [DLUT校园网增强.flplugin](FlClash-Plugins/DLUT校园网增强/DLUT校园网增强.flplugin) file contains metadata,
+module settings and user switches. Its Dart implementation is in the same plugin directory and is registered at
+build time. Removing the development directory after building does not remove the compiled implementation or the
+installed plugin settings.
+
+This is a downstream development tree. It is not an upstream release and requires a new build to add a new code
+plugin.
+
 ## Download
 
 Get the latest build from [GitHub Releases](https://github.com/concord-net/FlClash/releases/latest), or open the

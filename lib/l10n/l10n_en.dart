@@ -9,6 +9,60 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get extensionDrop => 'Drop a .flplugin file here or choose a file';
+
+  @override
+  String get extensionCopy =>
+      'The app keeps a local copy. New plugins start disabled.';
+
+  @override
+  String get extensionWs => 'Direct connection compatibility';
+
+  @override
+  String get extensionWsInfo =>
+      'Use the FlClash user agent for WebSocket nodes without a custom one.';
+
+  @override
+  String get extensionDiag => 'Connection diagnostics';
+
+  @override
+  String get extensionDiagInfo =>
+      'Retry failed probes on another site and show which site responded.';
+
+  @override
+  String get extensionRelay => 'Automatic relay';
+
+  @override
+  String get extensionRelayInfo =>
+      'Try working relays from this profile only after direct failure. This may use more data.';
+
+  @override
+  String get extensionConflict => 'Only one plugin can enable each feature.';
+
+  @override
+  String get extensionInvalid => 'Choose one valid .flplugin file up to 64 KB.';
+
+  @override
+  String get extensionError =>
+      'Cannot apply the plugin. Check the profile and core status.';
+
+  @override
+  String get extensionRegistryError =>
+      'Plugin storage is unreadable. All plugins are inactive.';
+
+  @override
+  String get extensionRun => 'Check current profile';
+
+  @override
+  String get extensionReady => 'Select a profile and connect the core first.';
+
+  @override
+  String get extensionUninstall => 'Uninstall plugin';
+
+  @override
+  String get extensionResults => 'Latest check';
+
+  @override
   String get rule => 'Rule';
 
   @override

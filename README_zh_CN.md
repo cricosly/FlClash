@@ -35,6 +35,26 @@
 - **平台细节**：Android 上有快捷设置磁贴、分应用代理和 Android TV 支持；桌面端有托盘菜单和全局快捷键。
 - **开源无广告**，以 GPL-3.0 协议发布。
 
+## 二次开发说明
+
+本项目基于上游 [concord-net/FlClash](https://github.com/concord-net/FlClash) 0.9.7 继续开发，
+基线提交为 3bd22c49e67c1ae805a6278d102bd317435ad844。
+
+本分支新增了编译期插件架构。FlClash 本体提供插件 API、插件注册、生命周期、配置应用和失败回滚。
+插件实现位于 [FlClash-Plugins](FlClash-Plugins)，构建时会编译进应用。
+
+第一个插件是 [DLUT校园网增强](FlClash-Plugins/DLUT校园网增强)，包含三个模块。
+
+- VMess WebSocket 直连兼容性增强。
+- 多 HTTPS 测速站连接诊断。
+- 可选的智能中转，通过同一配置中已经验证成功的 Hysteria2 入口连接失败目标。
+
+[DLUT校园网增强.flplugin](FlClash-Plugins/DLUT校园网增强/DLUT校园网增强.flplugin) 文件保存插件元数据、
+模块参数和用户开关。插件的 Dart 实现位于同一目录，并在构建期注册到 FlClash。完成构建后删除开发目录，
+不会影响已经编译进程序的插件实现和应用内已安装的插件设置。
+
+这是基于上游仓库的二次开发分支，不代表上游正式版本。新增代码插件需要重新构建应用。
+
 ## 下载
 
 从 [GitHub Releases](https://github.com/concord-net/FlClash/releases/latest) 获取最新版本，或打开

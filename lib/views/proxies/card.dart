@@ -1,5 +1,6 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/extensions/host.dart';
 import 'package:fl_clash/models/custom_proxy_names.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -333,8 +334,9 @@ class _DelayTextState extends ConsumerState<_DelayText> {
 
   @override
   Widget build(BuildContext context) {
+    // 备用测速结果附带站点标识，保持原站点的测速记录不变。
     final slot = globalState.measure.textHeight(AppTextStyle.footnote);
-    final delay = ref.watch(
+    final primary = ref.watch(
       delayProvider(proxyName: widget.proxy.name, testUrl: widget.testUrl),
     );
     final phase = ref.watch(
@@ -343,6 +345,22 @@ class _DelayTextState extends ConsumerState<_DelayText> {
         testUrl: widget.testUrl,
       ),
     );
+    var delay = primary;
+    var suffix = '';
+    if (primary != null && primary <= 0 && phase == null) {
+      final selected = ref.watch(
+        realSelectedProxyStateProvider(widget.proxy.name),
+      );
+      final url = selected.testUrl.takeFirstValid([
+        ref.watch(realTestUrlProvider(widget.testUrl)),
+      ]);
+      final key = delayTestKey(url, selected.proxyName);
+      final sample = ref.read(extensionHostProvider).alternateSamples[key];
+      if (sample != null) {
+        delay = sample.delay;
+        suffix = ' · ${sample.site}';
+      }
+    }
     return Actions(
       actions: {
         ActivateIntent: CallbackAction<ActivateIntent>(
@@ -385,7 +403,7 @@ class _DelayTextState extends ConsumerState<_DelayText> {
                       context,
                       Text(
                         delay > 0
-                            ? '$delay ms'
+                            ? '$delay ms$suffix'
                             : delayFailureText(delay, context.appLocalizations),
                         maxLines: 1,
                         style: AppTextStyle.caption2

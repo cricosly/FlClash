@@ -217,7 +217,7 @@ packages:
     source: hosted
     version: "1.16.2"
   cross_file:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: cross_file
       sha256: f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6
@@ -256,6 +256,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.8.1"
+  desktop_drop:
+    dependency: "direct main"
+    description:
+      name: desktop_drop
+      sha256: "8b07a8b4db47e0768c2a3a9433eb29160478be5f80905643fc0f79a4ae188e1e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.8.0"
   dio:
     dependency: "direct main"
     description:
@@ -272,6 +280,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.2"
+  dlut_campus_plugin:
+    dependency: "direct main"
+    description:
+      path: "FlClash-Plugins/DLUT校园网增强"
+      relative: true
+    source: path
+    version: "0.0.0"
   drift:
     dependency: "direct main"
     description:
@@ -415,6 +430,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
+  flclash_plugin_api:
+    dependency: "direct main"
+    description:
+      path: "FlClash-Plugins/flclash_plugin_api"
+      relative: true
+    source: path
+    version: "0.0.0"
   flutter:
     dependency: "direct main"
     description: flutter
@@ -1387,6 +1409,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  universal_platform:
+    dependency: transitive
+    description:
+      name: universal_platform
+      sha256: "64e16458a0ea9b99260ceb5467a214c1f298d647c659af1bff6d3bf82536b1ec"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
   url_launcher:
     dependency: "direct main"
     description:

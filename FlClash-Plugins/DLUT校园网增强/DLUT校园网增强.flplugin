@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "edu.dlut.campus",
+  "version": "1.0.0",
+  "name": "DLUT校园网增强",
+  "nameEn": "DLUT Campus Network",
+  "dashboard": true,
+  "modules": [
+    {
+      "kind": "websocket",
+      "enabled": true,
+      "types": [
+        "vmess"
+      ],
+      "agent": "client"
+    },
+    {
+      "kind": "diagnostics",
+      "enabled": true,
+      "sites": [
+        "cloudflare",
+        "gstatic"
+      ],
+      "timeoutMs": 8000
+    },
+    {
+      "kind": "relay",
+      "enabled": false,
+      "targets": [
+        "anytls",
+        "vmess"
+      ],
+      "entrances": [
+        "hysteria2"
+      ],
+      "attempts": 2
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import 'package:fl_clash/common/app_ports.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/ui/icons/app_glyphs.dart';
+import 'package:fl_clash/views/extensions.dart';
 import 'package:fl_clash/views/profiles/edit.dart';
 import 'package:fl_clash/views/views.dart';
 import 'package:flutter/widgets.dart' show BuildContext;
@@ -16,6 +17,9 @@ class Navigation implements NavigationPort {
     bool capturing = false,
     bool trafficStatistics = false,
   }) {
+    // 功能：按当前窗口和功能状态生成导航项目。
+    // 参数：openLogs、hasProxies、capturing、trafficStatistics 控制项目可见性和顺序。
+    // 返回值：[List<NavigationItem>, Shape: (N,)] 当前平台的候选页面。
     final requests = NavigationItem(
       glyph: AppGlyphs.requests,
       label: PageLabel.requests,
@@ -66,6 +70,15 @@ class Navigation implements NavigationPort {
         modes: trafficStatistics
             ? [NavigationItemMode.desktop, NavigationItemMode.more]
             : [NavigationItemMode.more],
+      ),
+      NavigationItem(
+        glyph: AppGlyphs.puzzle,
+        label: PageLabel.extensions,
+        builder: (_) {
+          // 按需创建本地插件管理页。
+          return const ExtensionsView();
+        },
+        modes: [NavigationItemMode.desktop, NavigationItemMode.moreFull],
       ),
       NavigationItem(
         glyph: AppGlyphs.tools,
