@@ -1,0 +1,80 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: '3.50.3'
+  GO_VERSION: '1.27.3'
+  CA_BUNDLE: cacert-2026-09-25.pem
+  CA_BUNDLE_SHA256: a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505
+
+jobs:
+  windows:
+    name: Build Windows x64 installer and portable package
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Enable git long paths
+        shell: pwsh
+        run: git config --global core.longpaths true
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
+          cache-dependency-path: concord/crates/tsnet/go/go.sum
+
+      - name: Fetch CA certificates
+        shell: pwsh
+        run: |
+          $bundle = 'concord/assets/ca-certificates.crt'
+          New-Item -ItemType Directory -Force -Path (Split-Path $bundle) | Out-Null
+          Invoke-WebRequest -Uri "https://curl.se/ca/$env:CA_BUNDLE" -OutFile $bundle
+          $hash = (Get-FileHash -Algorithm SHA256 $bundle).Hash.ToLowerInvariant()
+          if ($hash -ne $env:CA_BUNDLE_SHA256) {
+            throw "CA bundle hash mismatch. Expected $env:CA_BUNDLE_SHA256, got $hash"
+          }
+
+      - name: Install Dart dependencies
+        run: flutter pub get
+
+      - name: Build Windows packages
+        run: dart tool/package.dart windows --targets exe,zip --env pre --verbose
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: flclash-windows-x64
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          prerelease: true
+          generate_release_notes: true
+          body: |
+            FlClash 二次开发 Windows x64 版本。
+
+            已编译内置 DLUT校园网增强插件，首次使用时请在应用的【插件】页面导入并启用对应的 `.flplugin` 清单。
