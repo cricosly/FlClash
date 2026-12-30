@@ -37,6 +37,14 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
+      # BoringSSL 的 x86_64 汇编在 Windows 构建中需要 NASM。
+      - name: Install NASM
+        shell: pwsh
+        run: |
+          choco install nasm --no-progress --yes
+          Add-Content $env:GITHUB_PATH 'C:\Program Files\NASM'
+          Add-Content $env:GITHUB_ENV 'LIBCLANG_PATH=C:\Program Files\LLVM\bin'
+
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
