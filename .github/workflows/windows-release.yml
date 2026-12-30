@@ -69,6 +69,9 @@ jobs:
             throw 'Inno Setup 6 was not installed'
           }
 
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Verify native tools
         shell: pwsh
         run: |
