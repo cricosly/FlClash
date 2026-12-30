@@ -58,6 +58,25 @@ jobs:
       - name: Install Dart dependencies
         run: flutter pub get
 
+      - name: Ensure Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --no-progress --yes
+          }
+          if (!(Test-Path $iscc)) {
+            throw 'Inno Setup 6 was not installed'
+          }
+
+      - name: Verify native tools
+        shell: pwsh
+        run: |
+          rustc --version
+          cargo --version
+          go version
+          & 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' /?
+
       - name: Build Windows packages
         run: dart tool/package.dart windows --targets exe,zip --env pre --verbose
 
