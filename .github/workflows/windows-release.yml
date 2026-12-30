@@ -78,7 +78,9 @@ jobs:
           rustc --version
           cargo --version
           go version
-          & 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' /?
+          if (!(Test-Path 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')) {
+            throw 'Inno Setup compiler is missing'
+          }
 
       - name: Build Windows packages
         run: dart tool/package.dart windows --targets exe,zip --env pre --verbose
