@@ -1,168 +1,50 @@
-<div align="center">
+# FlClash · DLUT 校园网增强版
 
-<img src="assets/images/icon.png" alt="FlClash" width="88">
+**仅提供 Windows x64 版本，仅供交流学习使用。**
 
-# FlClash
+这是基于 FlClash 0.9.7 的二次开发版本，仅针对大连理工大学（DLUT）校园网的连接问题。如果同一订阅中的节点在手机热点下可用，切换到校园网后却频繁超时，可以用本版新增的「DLUT校园网增强」插件诊断和改善连接。
 
-A multi-platform proxy client based on the Concord core. Simple to use, open source and ad-free.
+## 下载
 
-**English** · [简体中文](README_zh_CN.md)
+首次安装请下载 **Windows 安装程序和插件清单**。已安装本仓库 [v0.9.7-pre.5 预发布版](https://github.com/cricosly/FlClash/releases/tag/v0.9.7-pre.5) 的用户只需下载第 2 个。
 
-[![Release](https://img.shields.io/github/v/release/concord-net/FlClash?style=flat-square&label=release)](https://github.com/concord-net/FlClash/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/total?style=flat-square&logo=github)](https://github.com/concord-net/FlClash/releases)
-[![License](https://img.shields.io/github/license/concord-net/FlClash?style=flat-square)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/FlClash)
-
-[Website](https://concord-net.github.io/FlClash) · [Download](#download) · [Changelog](CHANGELOG.md) · [Build from source](#build-from-source)
-
-</div>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="snapshots/preview-dark.png">
-    <img alt="FlClash dashboard on a MacBook and a phone" src="snapshots/preview.png" width="92%">
-  </picture>
-</p>
-
-## Features
-
-- **One app for Android, Windows, macOS and Linux**, with x64 and ARM64 builds on the desktop.
-- **Concord core** with rule routing, proxy groups, latency tests, system proxy and TUN mode.
-- **Profiles** from a subscription link or a file, with a built-in editor, override scripts, and custom rules,
-  proxies and proxy groups.
-- **Live views** of connections, requests, DNS queries and logs.
-- **Material You design with Apple-style interaction**: dynamic color, light and dark themes, continuous corners,
-  sheets that snap between heights, and layouts that adapt from phones to desktops, built on the
-  [prism_ui](https://github.com/chen08209/prism_ui) component library.
-- **Backup and restore** through WebDAV or a local file.
-- **Platform touches**: a Quick Settings tile, per-app proxy and Android TV support on Android; a tray menu and
-  global hotkeys on the desktop.
-- **Open source and ad-free**, licensed under GPL-3.0.
-
-## Downstream development
-
-This repository continues the upstream [concord-net/FlClash](https://github.com/concord-net/FlClash) 0.9.7
-codebase at commit 3bd22c49e67c1ae805a6278d102bd317435ad844.
-
-The downstream development adds a compile-time extension architecture. FlClash provides the plugin API, registry,
-lifecycle, configuration application and rollback. Plugin implementations live under
-[FlClash-Plugins](FlClash-Plugins) and are compiled into the application.
-
-The first extension is [DLUT校园网增强](FlClash-Plugins/DLUT校园网增强). It provides three modules.
-
-- VMess WebSocket direct-connection compatibility.
-- Multi-site HTTPS connection diagnostics.
-- Optional smart relay through verified Hysteria2 entrances from the same configuration.
-
-The [DLUT校园网增强.flplugin](FlClash-Plugins/DLUT校园网增强/DLUT校园网增强.flplugin) file contains metadata,
-module settings and user switches. Its Dart implementation is in the same plugin directory and is registered at
-build time. Removing the development directory after building does not remove the compiled implementation or the
-installed plugin settings.
-
-This is a downstream development tree. It is not an upstream release and requires a new build to add a new code
-plugin.
-
-## Download
-
-Get the latest build from [GitHub Releases](https://github.com/concord-net/FlClash/releases/latest), or open the
-[website](https://concord-net.github.io/FlClash#download), which picks the right file for your device.
-
-| Platform | Packages | Notes |
-| --- | --- | --- |
-| Android | APK for `arm64` (arm64-v8a), `armv7` (armeabi-v7a) and `amd64` (x86_64) | Most phones use `arm64`. Also on the F-Droid repository below. |
-| Windows 10 and later | Installer (`.exe`) or portable `.zip`, for x64 and ARM64 | Pick ARM64 on Snapdragon and other ARM laptops. |
-| macOS 12 and later | DMG for Apple Silicon and Intel | Also on Homebrew. |
-| Linux | `.deb`, `.rpm` and AppImage, for x64 and ARM64 | See the tray note below. |
-
-<p>
-  <a href="https://chen08209.github.io/FlClash-fdroid-repo/repo?fingerprint=789D6D32668712EF7672F9E58DEEB15FBD6DCEEC5AE7A4371EA72F2AAE8A12FD"><img alt="Get it on F-Droid" src="snapshots/get-it-on-fdroid.svg" height="56"></a>
-  <a href="https://github.com/concord-net/FlClash/releases/latest"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" height="56"></a>
-</p>
-
-**Homebrew**
-
-```bash
-brew tap chen08209/tap
-brew install --cask flclash
-```
-
-**macOS first launch**
-
-The app is not notarized, so macOS refuses to open it the first time. After dragging it to Applications, run
-`xattr -dr com.apple.quarantine /Applications/FlClash*.app`, or choose Open Anyway under System Settings > Privacy &
-Security. Later updates install from inside the app.
-
-**Linux tray icon**
-
-The tray icon is a StatusNotifierItem. KDE Plasma, XFCE and most panels show it as is; GNOME needs the
-AppIndicator and KStatusNotifierItem Support extension.
-
-**Unattended desktop**
-
-FlClash starts the core only after the disclaimer is accepted. Where nobody can click it, such as a container, set
-`FLCLASH_ACCEPT_DISCLAIMER=1` in the app's environment to accept it on first launch.
-
-## Usage
-
-**Import a profile from a link.** Opening a link in this form imports the subscription into FlClash. The `clashmeta://`
-and `flclash://` schemes work the same way.
-
-```text
-clash://install-config?url=<URL-encoded subscription link>
-```
-
-**Automate on Android.** Tasker, MacroDroid and similar apps can start, stop or toggle the proxy by starting an
-activity with one of these actions:
-
-```text
-com.follow.clash.action.START
-com.follow.clash.action.STOP
-com.follow.clash.action.TOGGLE
-```
-
-From a computer, the same works over adb:
-
-```bash
-adb shell am start -a com.follow.clash.action.TOGGLE
-```
-
-## Build from source
-
-You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 (release builds use 3.50.3),
-[Go](https://go.dev/dl/) 1.27 and [Rust](https://rustup.rs/) installed through rustup. Each platform builds on its own
-host, except Android, which builds anywhere.
-
-```bash
-git clone --recursive https://github.com/concord-net/FlClash.git
-cd FlClash
-flutter pub get
-dart run tool/package.dart android   # or windows, macos, linux
-```
-
-Packages land in `dist/`. The Go core and the Rust libraries are compiled as part of the Flutter build.
-
-| Platform | Also needed |
+| 文件 | 下载方式 |
 | --- | --- |
-| Android | Android SDK with the NDK. Add `--arch arm64` to build a single ABI. |
-| Windows | GCC (MinGW-w64) for the core and [Inno Setup](https://jrsoftware.org/isinfo.php) 6 for the installer. |
-| macOS | Xcode and Node.js. The script installs `appdmg` through npm. |
-| Linux | Debian or Ubuntu. The script installs the build packages with apt and downloads `appimagetool`. |
+| 1. Windows x64 安装程序 | 点击下载 [FlClash-0.9.7-pre.5-windows-amd64-setup.exe](https://github.com/cricosly/FlClash/releases/download/v0.9.7-pre.5/FlClash-0.9.7-pre.5-windows-amd64-setup.exe) |
+| 2. 插件清单 v1.0.0 | 打开 [DLUT校园网增强.flplugin](https://github.com/cricosly/FlClash/blob/v0.9.7-pre.5/FlClash-Plugins/DLUT校园网增强/DLUT校园网增强.flplugin)，点击文件右上角的下载按钮（Download raw file） |
 
-Run `dart run tool/package.dart --help` for the remaining options, such as `--targets` to build only some package formats or `--dry-run` to list the files a run would write.
+请保留 `.flplugin` 后缀，无需再下载 ZIP 或源码。上游原版未集成本插件，请使用上表中的安装程序。
 
-## Support
+## 首次使用
 
-Starring the repository is the easiest way to support the project. Questions and announcements go to the
-[Telegram channel](https://t.me/FlClash); bugs and feature requests go to
-[GitHub Issues](https://github.com/concord-net/FlClash/issues).
+1. 运行 **`.exe` 安装程序**，按提示完成安装并打开 FlClash。
+2. 在 **「配置」** 页点击「＋」，选择「链接」粘贴自己的订阅地址，或选择「文件」导入本地配置。选中要使用的配置。本项目不提供订阅和节点。
+3. 打开侧边栏 **「插件」**，拖入 `DLUT校园网增强.flplugin`，或点击顶部区域选择文件。核对名称和版本后点击「导入」。
+4. **导入后插件默认停用**。在「插件」页打开「DLUT校园网增强」总开关，初次使用建议保留三个模块的默认设置。
+5. 在 **「仪表盘」** 启动内核，按需打开「系统代理」。进入 **「代理」** 页，点击右上角的闪电按钮测试延迟，再选择节点。
+6. 如需逐个查看节点的测试结果，在 **「插件」** 页点击「重新检测当前配置」，完成后查看「最近一次检测」。
 
-<a href="https://star-history.com/#concord-net/FlClash&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=concord-net/FlClash&type=Date&theme=dark">
-    <img alt="Star history" src="https://api.star-history.com/svg?repos=concord-net/FlClash&type=Date" width="640">
-  </picture>
-</a>
+## 新增功能与实现
 
-## License
+- **插件管理** 支持拖放导入、文件选择、更新、启停和卸载。插件代码随本版 FlClash 编译，`.flplugin` 只保存插件信息和模块参数。导入后应用会保存副本，可以删除下载的清单文件。
+- **仪表盘快捷开关** 位于页面顶部，与「插件」页共用一个总开关。各模块可在「插件」页单独设置，关闭总开关后保留这些设置。
 
-FlClash is released under the [GPL-3.0 license](LICENSE).
+| DLUT 插件模块 | 总开关打开后的默认状态 | 工作方式 |
+| --- | --- | --- |
+| 直连兼容性增强 | 开启 | 为没有自定义 `User-Agent` 的 VMess WebSocket 节点补充 FlClash 客户端标识，保留已有的请求头。 |
+| 智能连接诊断 | 开启 | 原测速站请求失败时，按顺序用 Cloudflare、Gstatic 复测，跳过原站，成功后标注响应站点。 |
+| 智能中转 | 关闭 | 对直连失败的 AnyTLS、VMess 节点，最多尝试同一配置中两个已测通的 Hysteria2 入口。只保留复测成功的临时路由，可能增加流量消耗。 |
+
+插件只对当前运行配置临时应用连接调整，保留原始订阅内容。直连兼容性增强和智能中转目前只处理配置中直接列出的节点。
+
+## 如何判断效果
+
+- **看到 `126 ms · cloudflare`** 表示该节点访问备用测速站 Cloudflare 用时 126 毫秒。`cloudflare` 是测速站名称，单凭这个标记无法判断是否使用了中转。
+- **显示「超时」** 表示本次测速未能及时收到响应。可在「仪表盘」关闭增强，保持配置、节点和网络不变，再测一次并对比实际访问体验。
+- **没有可用的 Hysteria2 入口时**，智能中转无法生效。直连兼容性增强和智能连接诊断仍可独立使用。
+
+## 项目来源
+
+基于上游 [concord-net/FlClash](https://github.com/concord-net/FlClash) 0.9.7（[基线提交 `3bd22c49`](https://github.com/concord-net/FlClash/commit/3bd22c49e67c1ae805a6278d102bd317435ad844)）继续开发，保留原有配置管理、规则分流和代理组等功能。本分支独立发布，沿用 [GPL-3.0 许可证](LICENSE)。
+
+[插件源码](FlClash-Plugins/DLUT校园网增强) · [插件接口](FlClash-Plugins/flclash_plugin_api) · [宿主实现](lib/extensions)
